@@ -11,20 +11,16 @@
  */
 class Solution {
 public:
-    int inorder(TreeNode* root,int & k){
-        if(root==NULL)return -1;
-        int left = inorder(root->left, k);
+    void inorder(TreeNode* root,vector<int>&ans){
+        if (root==NULL)return;
 
-        // If answer was found in left subtree
-        if (left != -1)
-            return left;
-        k--;
-        if(k==0){
-            return root->val;
-        }
-        return inorder(root->right,k);
+        inorder(root->left,ans);
+        ans.push_back(root->val);
+        inorder(root->right,ans);
     }
     int kthSmallest(TreeNode* root, int k) {
-        return inorder(root,k);
+        vector<int>ans;
+        inorder(root,ans);
+        return ans[k-1];
     }
 };
